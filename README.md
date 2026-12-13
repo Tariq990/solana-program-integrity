@@ -113,13 +113,15 @@ The plugin never reads token metadata, names, descriptions, memo text, URLs, or 
 
 ## Build and test
 
+From a checkout with Rust installed via rustup:
+
 ```bash
+rustup component add rustfmt clippy
 rustup target add wasm32-wasip2
-cargo test --locked
-cargo clippy --locked --all-targets -- -D warnings
-cargo clippy --locked --target wasm32-wasip2 -- -D warnings
-cargo build --locked --target wasm32-wasip2 --release
+bash scripts/check.sh
 ```
+
+The script runs the same locked checks as CI locally: formatting, host tests, Clippy for host and WASI, and a release component build. On success it prints the SHA-256 fingerprint of the built component. It does not contact a Solana RPC endpoint, need credentials, or publish anything.
 
 The pure core is host-testable; `waki` is a wasm-only dependency. The component uses ZeroClaw's `tool-plugin` WIT world and structured `log-record` logging.
 
