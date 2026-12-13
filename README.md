@@ -123,6 +123,14 @@ cargo build --locked --target wasm32-wasip2 --release
 
 The pure core is host-testable; `waki` is a wasm-only dependency. The component uses ZeroClaw's `tool-plugin` WIT world and structured `log-record` logging.
 
+## Troubleshooting and bug reports
+
+- **No trusted fingerprint:** `AMBER` is expected. Compare with a fingerprint from a trusted source before setting `trusted_sha256`; do not pin an unverified value just to change the verdict.
+- **Providers disagree:** treat the result as inconclusive. Check that both configured HTTPS endpoints are on the same Solana cluster, then retry. Do not drop the second provider just to get a verdict.
+- **Local artifact hash differs:** the plugin fingerprints the stored on-chain code region, which can include padding. A local file hash is not necessarily the same fingerprint.
+
+If the problem persists, [open a bug report](https://github.com/Tariq990/solana-program-integrity/issues/new?template=bug_report.md) with the plugin version, steps, and redacted output.
+
 ## Test coverage
 
 The current suite covers:
